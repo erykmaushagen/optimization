@@ -51,7 +51,7 @@ std::string run_benchmark(const Student* students, const Student_Baseline* stude
     }
 
     event_counter.stop();
-
+students
     /// Calculate the result.
     const auto result_baseline = event_counter.result();
 

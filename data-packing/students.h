@@ -5,16 +5,20 @@
 
 #include <iostream>
 #include <random>
+#include <vector>
+
+struct StudentDetails{
+    uint8_t passedModules;
+    uint8_t creditPoints[32];
+    uint8_t grades[32];
+};
 
 class Student {
    public:
     uint8_t studentStartDay;    // 1-30
     uint8_t studentStartMonth;  // 1-12 
     uint8_t studentStartYear;   // 2000-2024
-    uint8_t passedModules;      // 1-32 
-    uint8_t creditPoints[32];   // 3-15 
-    uint8_t grades[32];      // save as {10, 13, ..., 40}
-    // 400 Byte -> 168 Byte
+    StudentDetails* details;
 
 
     Student() {}
@@ -23,10 +27,12 @@ class Student {
         this->studentStartDay = startDay;
         this->studentStartMonth = startMonth;
         this->studentStartYear = startYear - 2000;
-        this->passedModules = passed;
+        this->details = new StudentDetails;
+        details->passedModules = passed;
+        
         for (size_t i = 0; i < passed; ++i) {
-            this->creditPoints[i] = credits[i];
-            this->grades[i] = static_cast<uint8_t>(std::lround(grades[i] * 10));
+            details->creditPoints[i] = credits[i];
+            details->grades[i] = static_cast<uint8_t>(std::lround(grades[i] * 10));
         }
     }
 
@@ -43,16 +49,16 @@ class Student {
     }
 
     const int getPassedModules() const {
-        return passedModules;
+        return details->passedModules;
     }
 
     const int getCreditPoint(size_t index) const {
-        return creditPoints[index];
+        return details->creditPoints[index];
     }
 
     const double getGrade(size_t index) const {
 
-        return grades[index]/10.0;
+        return details->grades[index]/10.0;
     }
 
 
