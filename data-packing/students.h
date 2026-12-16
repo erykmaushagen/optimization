@@ -8,12 +8,25 @@
 
 class Student {
    public:
-    int studentStartDay;    // 1-30
-    int creditPoints[32];   // 3-15
-    int studentStartMonth;  // 1-12
-    double grades[32];      // one of {1.0, 1.3, ...,  3.7, 4.0}
-    int studentStartYear;   // 2000-2024
-    int passedModules;      // 1-32
+    float grades[32];      // one of {1.0, 1.3, ...,  3.7, 4.0} 
+    short studentStartYear;   // 2000-2024 
+    uint8_t studentStartDay;    // 1-30 
+    uint8_t creditPoints[32];   // 3-15 
+    uint8_t studentStartMonth;  // 1-12 
+    uint8_t passedModules;      // 1-32 
+    // 400 Byte -> 168 Byte
+
+    struct 
+
+    /*
+    400 Bytes -> 200 Bytes
+    short studentStartDay;    // 1-30 // prev. int
+    short creditPoints[32];   // 3-15 // prev. int
+    short studentStartMonth;  // 1-12 // prev. int 
+    float grades[32];      // one of {1.0, 1.3, ...,  3.7, 4.0} // prev doube ( 8 Byte)
+    short studentStartYear;   // 2000-2024 //  prev int
+    short passedModules;      // 1-32 // prev int
+    */
 
     Student() {}
 
