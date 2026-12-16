@@ -8,15 +8,17 @@
 
 class Student {
    public:
-    float grades[32];      // one of {1.0, 1.3, ...,  3.7, 4.0} 
-    short studentStartYear;   // 2000-2024 
-    uint8_t studentStartDay;    // 1-30 
-    uint8_t creditPoints[32];   // 3-15 
+    uint8_t studentStartDay;    // 1-30
     uint8_t studentStartMonth;  // 1-12 
+    uint8_t studentStartYear;   // 2000-2024
     uint8_t passedModules;      // 1-32 
+    uint8_t creditPoints[32];   // 3-15 
+    uint8_t grades[32];      // save as {10, 13, ..., 40}
     // 400 Byte -> 168 Byte
 
-    struct 
+
+    /*
+    Das Ziel ist also im Grunde, dass man über */
 
     /*
     400 Bytes -> 200 Bytes
@@ -50,7 +52,7 @@ class Student {
     }
 
     const int getStudentStartYear() const {
-        return studentStartYear;
+        return studentStartYear + 2000;
     }
 
     const int getPassedModules() const {
@@ -62,8 +64,11 @@ class Student {
     }
 
     const double getGrade(size_t index) const {
-        return grades[index];
+
+        return grades[index]/10.0;
     }
+
+
 };
 
 class Student_Baseline {
