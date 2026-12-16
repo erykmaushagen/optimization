@@ -17,29 +17,16 @@ class Student {
     // 400 Byte -> 168 Byte
 
 
-    /*
-    Das Ziel ist also im Grunde, dass man über */
-
-    /*
-    400 Bytes -> 200 Bytes
-    short studentStartDay;    // 1-30 // prev. int
-    short creditPoints[32];   // 3-15 // prev. int
-    short studentStartMonth;  // 1-12 // prev. int 
-    float grades[32];      // one of {1.0, 1.3, ...,  3.7, 4.0} // prev doube ( 8 Byte)
-    short studentStartYear;   // 2000-2024 //  prev int
-    short passedModules;      // 1-32 // prev int
-    */
-
     Student() {}
 
     Student(int startDay, int startMonth, int startYear, int passed, const unsigned int* credits, const double* grades) {
         this->studentStartDay = startDay;
         this->studentStartMonth = startMonth;
-        this->studentStartYear = startYear;
+        this->studentStartYear = startYear - 2000;
         this->passedModules = passed;
         for (size_t i = 0; i < passed; ++i) {
             this->creditPoints[i] = credits[i];
-            this->grades[i] = grades[i];
+            this->grades[i] = static_cast<uint8_t>(std::lround(grades[i] * 10));
         }
     }
 
